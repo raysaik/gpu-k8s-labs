@@ -1,13 +1,6 @@
 driver:
-  enabled: false    # driver is preinstalled on the VM
-operator:
-  defaultRuntime: containerd
+  enabled: false           # driver is preinstalled on the VM
 toolkit:
-  enabled: true     # the operator installs the toolkit and wires it into k0s's containerd
-  env:
-  - name: CONTAINERD_CONFIG
-    value: /etc/k0s/containerd.d/nvidia.toml   # a k0s drop-in, not the managed file
-  - name: CONTAINERD_SOCKET
-    value: /run/k0s/containerd.sock
-  - name: CONTAINERD_RUNTIME_CLASS
-    value: nvidia
+  enabled: true            # toolkit still runs; it hosts the NRI plugin
+cdi:
+  nriPluginEnabled: true   # inject GPUs via NRI; no containerd config file written
