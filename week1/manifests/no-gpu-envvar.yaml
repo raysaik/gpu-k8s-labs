@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-gpu-envvar
+spec:
+  restartPolicy: Never
+  containers:
+  - name: check
+    image: nvcr.io/nvidia/cuda:12.5.0-base-ubuntu22.04
+    env:
+    - name: NVIDIA_VISIBLE_DEVICES      # the old trick: ask for GPUs by env var
+      value: all
+    command: ["bash", "-c", "nvidia-smi -L 2>&1 || echo 'NO GPU ACCESS'; ls -l /dev/nvidia* 2>&1; sleep 600"]
+    resources:                         # note: no nvidia.com/gpu here
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
