@@ -9,4 +9,4 @@ spec:
     command: ["bash", "-c", "nvidia-smi && sleep infinity"]
     resources:
       limits:
-        nvidia.com/gpu: 1
+        nvidia.com/gpu: 1 
